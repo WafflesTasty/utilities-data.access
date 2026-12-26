@@ -5,6 +5,8 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 
 import waffles.utils.dacs.utilities.files.AccessError;
+import waffles.utils.lang.utilities.patterns.Labelled;
+import waffles.utils.sets.utilities.arboreal.Hierarchical;
 import waffles.utils.tools.patterns.properties.Immutable;
 
 /**
@@ -12,13 +14,13 @@ import waffles.utils.tools.patterns.properties.Immutable;
  *
  * @author Waffles
  * @since Sep 17, 2019
- * @version 1.0
+ * @version 1.1
  * 
  * 
- * @see Immutable
+ * @see Hierarchical
+ * @see Labelled
  */
-@FunctionalInterface
-public interface FileLink extends Immutable
+public interface FileLink extends Hierarchical, Labelled
 {		
 	/**
 	 * A {@code Mutable FileLink} can be created, moved and deleted.
@@ -155,6 +157,19 @@ public interface FileLink extends Immutable
 	}
 	
 	/**
+	 * Returns the parent of the {@code FileLink}.
+	 * 
+	 * @return  a parent folder
+	 * 
+	 * 
+	 * @see Folder
+	 */
+	public default Folder Parent()
+	{
+		return (Folder) Arch().Parent();
+	}
+	
+	/**
 	 * Returns the name of the {@code FileLink}.
 	 * 
 	 * @return  a file name
@@ -164,6 +179,19 @@ public interface FileLink extends Immutable
 	 */
 	public default String Name()
 	{
-		return Path().getFileName().toString();
+		Path n = Path().getFileName();
+		if(n != null)
+		{
+			return n.toString();
+		}
+
+		return "";
+	}
+
+		
+	@Override
+	public default String Label()
+	{
+		return Path().toString();
 	}
 }

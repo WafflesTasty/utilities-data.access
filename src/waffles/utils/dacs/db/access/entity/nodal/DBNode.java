@@ -43,7 +43,6 @@ public class DBNode extends Node
 	@Override
 	public DBNodal<?> Child(int i)
 	{
-		// TODO Auto-generated method stub
 		return (DBNodal<?>) super.Child(i);
 	}
 		

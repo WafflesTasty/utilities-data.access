@@ -1,7 +1,7 @@
 package waffles.utils.dacs.utilities.color;
 
-import waffles.utils.alg.utilities.Scalar;
 import waffles.utils.alg.utilities.affine.Affine;
+import waffles.utils.alg.utilities.groups.scalar.FloatScalar;
 import waffles.utils.dacs.utilities.color.format.ColorFormat;
 import waffles.utils.geom.shapes.points.Point;
 import waffles.utils.lang.tokens.Token;
@@ -21,10 +21,11 @@ import waffles.utils.tools.primitives.Longs;
  * 
  * 
  * @see Affine
+ * @see FloatScalar
  * @see FloatSet
  * @see Token
  */
-public class Color implements Affine, FloatSet, Token, Scalar<Float>
+public class Color implements Affine, FloatSet, Token, FloatScalar
 {	
 	/**
 	 * Defines a default hexadecimal format for a {@code Color}.

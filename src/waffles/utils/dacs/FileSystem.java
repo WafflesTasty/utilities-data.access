@@ -69,6 +69,7 @@ public final class FileSystem
 		public Item(Path p)
 		{
 			path = p;
+			path.normalize();
 		}
 				
 
@@ -83,7 +84,7 @@ public final class FileSystem
 
 			return false;
 		}
-		
+				
 		@Override
 		public String toString()
 		{
@@ -93,15 +94,15 @@ public final class FileSystem
 		@Override
 		public Folder Parent()
 		{
-			Path p = Path().getParent();
+			Path p = path.getParent();
 			if(p != null)
 			{
 				return new Folder(p);
 			}
-
+			
 			return null;
 		}
-		
+				
 		@Override
 		public int hashCode()
 		{
