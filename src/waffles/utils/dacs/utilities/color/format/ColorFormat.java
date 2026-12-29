@@ -100,7 +100,7 @@ public class ColorFormat extends RegexFormat<Color>
 	
 	short toShort(float v)
 	{
-		return (short) Floats.clamp(255 * v, 0, 255);
+		return (short) Floats.round(255 * v);
 	}
 	
 	String toHex(float v)
