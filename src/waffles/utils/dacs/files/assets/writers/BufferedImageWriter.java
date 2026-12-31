@@ -9,7 +9,7 @@ import javax.imageio.ImageIO;
 
 import waffles.utils.dacs.File;
 import waffles.utils.dacs.files.Writer;
-import waffles.utils.dacs.utilities.files.AccessError;
+import waffles.utils.dacs.utilities.files.error.AccessError;
 
 /**
  * A {@code BufferedImageWriter} saves .PNG images to a {@code File}.

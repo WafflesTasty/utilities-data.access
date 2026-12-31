@@ -1,4 +1,4 @@
-package waffles.utils.dacs.utilities.files;
+package waffles.utils.dacs.utilities.files.error;
 
 /**
  * A {@code FormatError} is thrown whenever a file format is violated.

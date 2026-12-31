@@ -5,7 +5,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 import waffles.utils.dacs.utilities.Streamer;
-import waffles.utils.dacs.utilities.files.AccessError;
+import waffles.utils.dacs.utilities.files.error.AccessError;
 
 /**
  * The {@code Folder} class defines a directory in the file system.

@@ -1,4 +1,4 @@
-package waffles.utils.dacs.utilities.files;
+package waffles.utils.dacs.utilities.files.error;
 
 import java.nio.file.Path;
 

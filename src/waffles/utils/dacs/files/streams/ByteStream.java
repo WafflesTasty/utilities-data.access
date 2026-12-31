@@ -5,7 +5,7 @@ import java.nio.ByteBuffer;
 import java.nio.channels.SeekableByteChannel;
 
 import waffles.utils.dacs.transit.array.ByteTransit;
-import waffles.utils.dacs.utilities.files.AccessError;
+import waffles.utils.dacs.utilities.files.error.AccessError;
 import waffles.utils.sets.indexed.array.index.ByteIndex;
 import waffles.utils.sets.indexed.array.like.ByteArray;
 import waffles.utils.tools.patterns.properties.counters.Indexed;

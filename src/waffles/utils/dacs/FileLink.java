@@ -4,7 +4,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
-import waffles.utils.dacs.utilities.files.AccessError;
+import waffles.utils.dacs.utilities.files.error.AccessError;
 import waffles.utils.lang.utilities.patterns.Labelled;
 import waffles.utils.sets.utilities.arboreal.Hierarchical;
 import waffles.utils.tools.patterns.properties.Immutable;
