@@ -148,6 +148,20 @@ public final class Colors
 	}
 	
 	/**
+	 * Creates a color from a {@code java.awt.Color}.
+	 * 
+	 * @param c  a java color
+	 * @return   a color
+	 * 
+	 * 
+	 * @see Color
+	 */
+	public static Color from(java.awt.Color c)
+	{
+		return new Color(c.getRed(), c.getGreen(), c.getBlue(), c.getAlpha());
+	}
+	
+	/**
 	 * Creates a color from an HSB color value.
 	 * Parameters are given in the range of [0.0, 1.0].
 	 * 
@@ -179,6 +193,20 @@ public final class Colors
 		return fromHSBA(hsb[0], hsb[1], hsb[2], 1f);
 	}
 
+	/**
+	 * Creates a color from an sRGB value.
+	 * 
+	 * @param s  an sRGB value
+	 * @return   a color
+	 * 
+	 * 
+	 * @see Color
+	 */
+	public static Color fromsRGB(int s)
+	{
+		return from(new java.awt.Color(s));
+	}
+	
 	/**
 	 * Creates a color brighter than a previous color.
 	 * 

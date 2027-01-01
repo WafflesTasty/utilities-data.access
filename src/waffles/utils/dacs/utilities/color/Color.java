@@ -247,6 +247,19 @@ public class Color implements Affine, FloatSet, Token, FloatScalar
 	
 	
 	/**
+	 * Converts to a {@code java.awt.Color}.
+	 * 
+	 * @return  a java color
+	 * 
+	 * 
+	 * @see java.awt.Color
+	 */
+	public java.awt.Color Java()
+	{
+		return new java.awt.Color(R(), G(), B(), A());
+	}
+	
+	/**
 	 * Returns a {@code Token} formatter.
 	 * 
 	 * @param s  a format string
@@ -259,6 +272,7 @@ public class Color implements Affine, FloatSet, Token, FloatScalar
 	{
 		return new ColorFormat(s);
 	}
+	
 	
 	@Override
 	public Affine.Factory Factory()

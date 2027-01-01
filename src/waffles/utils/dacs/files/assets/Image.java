@@ -4,18 +4,21 @@ import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.awt.image.DataBuffer;
 import java.awt.image.DataBufferByte;
+import java.nio.ByteBuffer;
+import java.nio.IntBuffer;
 
 import waffles.utils.dacs.File;
 import waffles.utils.dacs.files.assets.readers.BufferedImageReader;
 import waffles.utils.dacs.files.assets.writers.ImageWriter;
 import waffles.utils.dacs.utilities.color.Color;
+import waffles.utils.dacs.utilities.color.Colors;
 import waffles.utils.geom.shapes.convex.axial.cube.HyperCuboid2D;
 import waffles.utils.geom.shapes.points.Arrow;
 import waffles.utils.geom.shapes.points.Point;
 import waffles.utils.sets.indexed.array.set.ByteSet;
 
 /**
- * An {@code Image} manages a {@code .png} file as a {@code Bytes} object.
+ * An {@code Image} manages a {@code .png} file as a {@code ByteSet} object.
  * 
  * @author Waffles
  * @since Sep 23, 2016
@@ -27,6 +30,44 @@ import waffles.utils.sets.indexed.array.set.ByteSet;
  */
 public class Image implements HyperCuboid2D, ByteSet
 {
+	/**
+	 * Creates an {@code Image} from a {@code ByteBuffer}.
+	 * 
+	 * @param d  a data buffer
+	 * @param w  an image width
+	 * @param h  an image height
+	 * @return   an image
+	 * 
+	 * 
+	 * @see ByteBuffer
+	 * @see Image
+	 */
+	public static Image create(ByteBuffer d, int w, int h)
+	{
+		int idx = 0;
+		Image img = new Image(w, h);
+		IntBuffer b = d.asIntBuffer();
+		for(int r = 0; r < w; r++)
+		{
+			for(int c = 0; c < h; c++)
+			{
+				if(b.hasRemaining())
+				{
+					Color col = Colors.fromsRGB(b.get());
+					img.set(col, r, c);
+				}
+				else
+				{
+					return img;
+				}
+			}
+		}
+		
+		return img;
+	}
+	
+	
+	private Graphics2D gfx;
 	private BufferedImage src;
 	
 	/**
@@ -40,6 +81,17 @@ public class Image implements HyperCuboid2D, ByteSet
 	public Image(File file)
 	{
 		this(new BufferedImageReader().read(file));
+	}
+	
+	/**
+	 * Creates a new {@code Image}.
+	 * 
+	 * @param w  an image width
+	 * @param h  an image height
+	 */
+	public Image(int w, int h)
+	{
+		this(new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB));
 	}
 	
 	/**
@@ -66,6 +118,24 @@ public class Image implements HyperCuboid2D, ByteSet
 	public BufferedImage Buffer()
 	{
 		return src;
+	}
+	
+	/**
+	 * Returns a {@code Graphics2D}.
+	 * 
+	 * @return  a graphics object
+	 * 
+	 * 
+	 * @see Graphics2D
+	 */
+	public Graphics2D Graphics()
+	{
+		if(gfx == null)
+		{
+			gfx = src.createGraphics();
+		}
+		
+		return gfx;
 	}
 	
 	
@@ -111,11 +181,11 @@ public class Image implements HyperCuboid2D, ByteSet
 	 */
 	public void set(Color c, int x, int y, int w, int h)
 	{
-		Graphics2D g = src.createGraphics();
-		g.setColor(new java.awt.Color(c.R(), c.G(), c.B(), c.A()));
-		g.fillRect(x, y, w, h);
+		Graphics().setColor(c.Java());
+		Graphics().fillRect(x, y, w, h);
 	}
 		
+	
 	/**
 	 * Returns a pixel in the {@code Image}.
 	 * 
@@ -128,8 +198,7 @@ public class Image implements HyperCuboid2D, ByteSet
 	 */
 	public Color get(int x, int y)
 	{
-		java.awt.Color c = new java.awt.Color(src.getRGB(x, y), true);
-		return new Color(c.getRed(), c.getGreen(), c.getBlue(), c.getAlpha());
+		return Colors.from(new java.awt.Color(src.getRGB(x, y), true));
 	}
 	
 	/**
